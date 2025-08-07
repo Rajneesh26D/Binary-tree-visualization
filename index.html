@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Binary Tree Visualizer</title>
+    <link rel="stylesheet" type="text/css" href="src/style.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #0d1117;
+        font-family: Arial, sans-serif;
+      }
+      
+      #zoom-display {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        color: white;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        z-index: 100;
+      }
+      
+      #status-panel {
+        position: absolute;
+        top: 50px;
+        right: 10px;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      
+      #status-display, #node-count {
+        color: white;
+        background: rgba(0, 0, 0, 0.7);
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 12px;
+        text-align: center;
+      }
+      
+      #status-display.status-running {
+        background: rgba(255, 204, 0, 0.8);
+        color: black;
+      }
+      
+      #status-display.status-ready {
+        background: rgba(0, 200, 80, 0.8);
+        color: white;
+      }
+      
+      #explorer-controls {
+        position: absolute;
+        top: 60px;
+        left: 10px;
+        z-index: 100;
+      }
+      
+      #explorer-controls button {
+        background-color: #36292b;
+        color: white;
+        border: 1px solid #555;
+        padding: 6px 12px;
+        margin: 2px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      
+      #explorer-controls button:hover {
+        background-color: #4a3a3c;
+      }
+    </style>
+    <script src="libraries/p5.min.js"></script>
+    <script>
+      new p5();
+    </script>
+  </head>
+
+  <body>
+    <div id="app-title">Binary Search Tree Visualizer</div>
+
+    <div id="canvas-placeholder"></div>
+
+    <div id="controls">
+      <button id="clear-btn">Clear</button>
+      <button id="quick-fill-btn">Quick Fill</button>
+      <button id="slow-fill-btn">Fill</button>
+      <button id="add-btn">Add</button>
+      <button id="search-btn">Search</button>
+      <span id="speed-label">Speed:</span>
+      <input
+        id="speed-slider"
+        type="range"
+        min="0"
+        max="1.5"
+        step="0.1"
+        value="0.3"
+      />
+      <a
+        id="help-label"
+        href="https://github.com/sColin16/Binary-Tree#using-the-visualization"
+        target="_blank"
+      >
+        Help?
+      </a>
+    </div>
+
+    <div id="explorer-controls">
+      <button onclick="explorer.resetView()">Reset View</button>
+    </div>
+
+    <div id="zoom-display">Zoom: 1.00</div>
+    
+    <div id="status-panel">
+      <div id="status-display" class="status-ready">Ready</div>
+      <div id="node-count">Nodes: 0</div>
+    </div>
+
+    <script src="src/Node.js"></script>
+    <script src="src/Tree.js"></script>
+    <script src="src/Controls.js"></script>
+    <script src="src/Explorer.js"></script>
+    <script src="src/sketch.js"></script>
+  </body>
+</html>
